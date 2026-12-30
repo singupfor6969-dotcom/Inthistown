@@ -95,7 +95,7 @@ class Mixer:
         g = np.convolve(np.pad(g, f, 'edge'), k / k.sum(), 'valid')
         if lp: s.bus[bus][:, i:j] = np.stack([filt(c, lp) for c in s.bus[bus][:, i:j]])
         s.bus[bus] *= g
-    def render(s, voice=1.0, music=.55, sfx=.8, duck=.5, lufs_rms=.15):
+    def render(s, voice=2.0, music=.62, sfx=.62, duck=.45, lufs_rms=.19):
         v = s.bus['voice'] * voice; e = np.abs(v).max(0); w = int(.12 * SR); e = np.convolve(e, np.ones(w) / w, 'same'); d = 1 - duck * np.clip(e / (.10), 0, 1)
         ir = verb_ir(); wet = np.stack([fftconvolve(s.bus['verb'][c], ir[c])[:v.shape[1]] for c in (0, 1)])
         out = v + (s.bus['music'] * music) * d + (s.bus['sfx'] * sfx + wet * .5) * (1 - (1 - d) * .45)

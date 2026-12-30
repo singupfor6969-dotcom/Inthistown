@@ -8,9 +8,9 @@ CRASH, THUD = 314, 374
 
 # ------------------------------------------------------------------ voices and captions (they come first: the picture follows)
 F.say('L1', .10, [['In', 'this', 'town,'], ['you', 'never', 'wake'], ['*the', '*cat.*']], y=.80, until=F.at(S2))
-F.say('L2', F.at(S2) + .06, [['You!'], ['pay', 'your'], ['*taxes!*']], 'shout', y=.80, until=F.at(S3))
+F.say('L2', F.at(S2) + .06, [['You!'], ['pay', 'your'], ['*taxes!*']], 'shout', y=.80, until=F.at(S3), gain=1.25)
 F.say('L3', F.at(S3) + .02, [['Shh.'], ["She's", 'sleeping.']], 'whisper', y=.80, size=1.12, until=F.at(S4))
-F.say('L4', F.at(S4) + .08, [['I', "don't"], ['*care!*']], 'shout', y=.82, until=F.at(S5))
+F.say('L4', F.at(S4) + .08, [['I', "don't"], ['*care!*']], 'shout', y=.82, until=F.at(S5), gain=1.35)
 F.say('L5', F.at(S6) + .10, [['Oh,', 'no.']], 'whisper', y=.84, size=1.2, until=F.at(S7))
 F.say('L6', F.at(CRASH) + .42, [['Sorry!']], 'whisper', y=.80, size=1.1, gain=.62, send=.9, until=F.at(S10))
 F.say('L7', F.at(END) - .92, [['And', "that's", 'why...']], y=.80, until=F.dur)
@@ -251,8 +251,8 @@ def mix(M):
     for i in range(4): A(Z.step(i + 3), at(S10) + (i + .02) * b, .5, .1 if i % 2 else -.1)
     A(Z.stomp(.8), .05, .55, 0, send=.3); A(Z.clank(230, .7), .10, .4, .1); A(Z.stomp(.6, 3), 2 * b, .4, 0, send=.3); A(Z.clank(310, .5), 2 * b + .05, .3, -.2)
     A(Z.stomp(1.0, 5), F.word('L2', 3), 1.0, 0, send=.4); A(Z.whoosh(.4), at(S2) - .10, .5); A(Z.whoosh(.5, True, 200, 1500), at(S2) + .1, .5); A(Z.purr(1.7), at(S3) + .05, .5); A(Z.whoosh(.34, True, 400, 5000), at(S4) - .08, .8); A(Z.poof(.9), at(S4) + .2, .9)
-    A(Z.wind(1.3), at(S5), .16); A(Z.heart(), at(S5) + .06, .7); A(Z.tick(), at(S5) + .22, 1.2); A(Z.tick(), at(S5) + .28, 1.0); A(Z.ting(2350), at(S5) + .50, 1.0, .1, send=.7); A(Z.heart(), at(S5) + .76, .8)
-    A(Z.heart(), at(S6) + .60, .6); A(Z.whoosh(.2, False), at(S7) - .30, .6); A(Z.stomp(.18, 7), at(S7) - .13, .55); A(Z.poof(), at(S7) - .16, .7); A(Z.clank(180, .3), at(S7) - .06, .25)
+    A(Z.wind(1.3), at(S5), .07); A(Z.heart(), at(S5) + .06, .45); A(Z.tick(), at(S5) + .22, 1.2); A(Z.tick(), at(S5) + .28, 1.0); A(Z.ting(2350, .8), at(S5) + .50, .75, .1, send=.25); A(Z.heart(), at(S5) + .76, .5)
+    A(Z.heart(), at(S6) + .60, .3); A(Z.whoosh(.2, False), at(S7) - .30, .6); A(Z.stomp(.18, 7), at(S7) - .13, .55); A(Z.poof(), at(S7) - .16, .7); A(Z.clank(180, .3), at(S7) - .06, .25)
     A(Z.mew(), MEW, .95, 0, send=.25)
     A(Z.boom(), at(S8), 1.25, 0, send=.35); A(Z.debris(2.2, 60), at(S8) + .06, .8, -.2, send=.2); A(Z.whoosh(1.5, False, 200, 5200), at(S8) + .03, 1.0); A(Z.plop(190), at(S8) + 1.84, .4, .4); A(Z.ting(3100, 1.2), at(S8) + 1.46, .55, .1, send=.8)
     A(Z.whoosh(.4, True, 200, 1200), at(CRASH) - .36, .5); A(Z.stomp(.7, 9), at(CRASH), .95, 0, send=.5); A(Z.debris(.8, 16, 4), at(CRASH) + .04, .5); [A(Z.plop(250 + 35 * i), at(CRASH) + .10 + .055 * i, .45, (i - 3) * .2) for i in range(7)]; [A(Z.clank(700 + 90 * (i % 2), .1), at(CRASH) + .30 + i * .165, .16, .2) for i in range(5)]

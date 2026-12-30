@@ -1,0 +1,7 @@
+{
+  "title": "Title",
+  "lines": [
+    {"id": "L1", "who": "tobi", "text": "In this town, your rule."},
+    {"id": "L2", "who": "tobi", "text": "And that's why...", "say": "And... that's why..."}
+  ]
+}

@@ -138,7 +138,7 @@ def check(F):
     if S[0].f0 != 0 or S[-1].f1 != F.frames or any(a.f1 != b.f0 for a, b in zip(S, S[1:])): say('FIX', 'shots leave a gap or overlap')
     if not 14 <= F.dur <= 62: say('LOOK', f'{F.dur:.1f}s long: the format works from 15 to 60 seconds')
     avg = F.dur / len(S)
-    if avg > 2.3: say('LOOK', f'average shot {avg:.1f}s: the references cut every 1.2 to 2.1s')
+    if avg > 2.3: say('LOOK', f'average shot {avg:.1f}s: the references cut every 1.2 to 2.2s')
     for s in S:
         if (s.f1 - s.f0) / F.fps > 4: say('LOOK', f'{s.id} runs {(s.f1 - s.f0) / F.fps:.1f}s without a cut')
     vs = sorted(F.vo.items(), key=lambda x: x[1]['at'])
