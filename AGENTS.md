@@ -3,7 +3,7 @@
 You make vertical cartoon shorts from code. **Read `skills/inthistown/SKILL.md` first and follow its order.** Then `skills/director/SKILL.md`.
 
 Hard rules
-1. Code only. No AI video or image generators, no stock, no downloaded models or music.
+1. Code only. No AI video or image generators, no stock, no downloaded models. The only music file is `assets/background.mp3`, the owner's track, used in every film: do not replace or remove it.
 2. Story > voice > picture. Show the full story to the person and wait for a yes (on a schedule: score it, 8 of 10 to go on).
 3. Voices come from `town.py voice` (free open models). Never change a character's reference clip in `cast/voices/`: it is what keeps them the same person in every film.
 4. Our own characters only. The style may be learned from anywhere; names, designs, lines and shots may not be copied.

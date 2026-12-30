@@ -7,7 +7,8 @@ description: Makes "In this town..." vertical cartoon shorts (15 to 60 s) entire
 
 One calm boy with a sleeping cat on his head. One town rule. One giant who breaks it. That is the show.
 
-**Everything is code.** Blender (as the Python module `bpy`) draws it, numpy makes the music, open voice models speak.
+**Everything is code.** Blender (as the Python module `bpy`) draws it, numpy makes the sound effects, open voice models speak.
+**Music is one fixed track**, `assets/background.mp3`: the engine plays it in every film from 0:00 and ignores synth music. `M.gate()` still cuts it for the silence. Effects stay synthesised.
 Never use an AI video or image generator, stock footage, or somebody else's characters.
 
 ## The order. Do not skip a step.

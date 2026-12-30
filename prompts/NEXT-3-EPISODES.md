@@ -29,7 +29,7 @@ SCRIPT AND SHOTS
 12 Baron, tiny under paper. BARON (whisper): "...Sorry."
 13 Same framing as shot 1. TOBI: "So remember..."  (runs into line 1)
 
-SOUND: sneaky plucks, brass on the villains, total silence in shot 10, everything hits on shot 11.
+SOUND: music is assets/background.mp3 (automatic). Keep the silence before the punchline with M.gate(); add effects only.
 Follow the skill order: voice, check, sheet (two rounds), render final on GitHub, open frames of the mp4, send me the link and a caption.
 ```
 
@@ -55,7 +55,7 @@ SCRIPT AND SHOTS
 16 Everyone jumps awake. NELLA: "Who set him?!"
 17 Back to shot 1 framing. COLLECTOR: "Sir, please, no more wishes."  (cuts into line 1)
 
-SOUND: march drums, then a music box that slows down as each place falls asleep, silence before the moon, soft giant boom.
+SOUND: music is assets/background.mp3 (automatic). Keep the silence before the punchline with M.gate(); add effects only.
 Follow the skill order: voice, check, sheet (two rounds), render final on GitHub, open frames of the mp4, send me the link and a caption.
 ```
 
@@ -85,6 +85,6 @@ SCRIPT AND SHOTS
 17 Baron in an apron, folding dumplings. BARON (whisper): "Sorry."
 18 Back to shot 1 framing, a tax man reaches for the last one. TOBI: "And that's why..."  (runs into line 1)
 
-SOUND: cosy stall music, silence in 6 and 7, whoosh that pans round in 11-14, one huge slap.
+SOUND: music is assets/background.mp3 (automatic). Keep the silence before the punchline with M.gate(); add effects only.
 Follow the skill order: voice, check, sheet (two rounds), render final on GitHub, open frames of the mp4, send me the link and a caption.
 ```

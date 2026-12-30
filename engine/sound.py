@@ -1,5 +1,6 @@
-"""Music and sound effects, all synthesised here with numpy. Nothing sampled, so there is nothing to license.
+"""Music and sound effects. Effects are synthesised here with numpy; the music is assets/background.mp3 if it is there.
 Mixer.add(sound, at_seconds, gain, pan). Every maker returns a mono float array at SR."""
+import os, subprocess
 import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
 SR = 48000
@@ -81,9 +82,22 @@ def mew(d=.42):
 # ---------------------------------------------------------------- mixer
 def verb_ir(d=1.6, bright=4000, seed=20):
     t = T(d); a = filt(rnd(len(t), seed), bright) * np.exp(-t * 5.2 / d); b = filt(rnd(len(t), seed + 1), bright) * np.exp(-t * 5.2 / d); return np.stack([a, b]) / np.sqrt((a ** 2).sum())
+# The page's own background track. While this file exists it is the music of every film.
+TRACK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'background.mp3')
+TRACK_RMS = .18                                                   # its level in the music bus, before render()'s music gain
+def load_track(path=TRACK):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+    y = np.frombuffer(raw, np.float32).reshape(-1, 2).T.astype(float)
+    y = y[:, :np.nonzero(np.abs(y).max(0) > .01)[0][-1] + 1]       # drop the silent tail
+    return y * TRACK_RMS / (np.sqrt((y ** 2).mean()) + 1e-9)
 class Mixer:
-    def __init__(s, dur, loop=True): s.dur, s.loop = dur, loop; s.n = int(round(dur * SR)); s.bus = {k: np.zeros((2, s.n + SR * 6)) for k in ('music', 'sfx', 'voice', 'verb')}
+    def __init__(s, dur, loop=True):
+        s.dur, s.loop = dur, loop; s.n = int(round(dur * SR)); s.bus = {k: np.zeros((2, s.n + SR * 6)) for k in ('music', 'sfx', 'voice', 'verb')}
+        s.track = os.path.exists(TRACK)
+        if s.track:
+            y = load_track(); y = np.tile(y, (1, s.n // y.shape[1] + 1))[:, :s.n]; f = int(.02 * SR); r = np.linspace(0, 1, f); y[:, :f] *= r; y[:, -f:] *= r[::-1]; s.bus['music'][:, :s.n] = y
     def add(s, y, at, gain=1.0, pan=0.0, bus='sfx', send=0.0):
+        if bus == 'music' and s.track: return                      # synth music is replaced by the track; gate() still cuts and muffles it
         i = int(round(at * SR)); 
         if i < 0: y = y[-i:]; i = 0
         y = y[:s.bus[bus].shape[1] - i]; g = np.array([np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)]) * 1.414 * gain

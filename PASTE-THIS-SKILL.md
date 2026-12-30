@@ -11,7 +11,8 @@ First run: `git clone https://github.com/singupfor6969-dotcom/Inthistown && cd I
 
 One calm boy with a sleeping cat on his head. One town rule. One giant who breaks it. That is the show.
 
-**Everything is code.** Blender (as the Python module `bpy`) draws it, numpy makes the music, open voice models speak.
+**Everything is code.** Blender (as the Python module `bpy`) draws it, numpy makes the sound effects, open voice models speak.
+**Music is one fixed track**, `assets/background.mp3`: the engine plays it in every film from 0:00 and ignores synth music. `M.gate()` still cuts it for the silence. Effects stay synthesised.
 Never use an AI video or image generator, stock footage, or somebody else's characters.
 
 ## The order. Do not skip a step.
@@ -276,7 +277,7 @@ Units: Tobi is about 2.2 tall. +Z up. Everyone faces -Y. The street runs along Y
 
 ## Sound: `sound.` and `M.add(sound, seconds, gain, pan, bus='sfx', send=echo)`
 Music: `pluck celesta sub brass choir bell kick taiko clap hat tick drone` · Effects: `step stomp clank whoosh riser boom debris wind ting purr heart poof plop mew`
-`M.gate(a, b, level=0)` cuts the music (the silence!), `lp=620` muffles it. Put music on `bus='music'`.
+`M.gate(a, b, level=0)` cuts the music (the silence!), `lp=620` muffles it. Put music on `bus='music'`. **Music is one fixed track**, `assets/background.mp3`: the engine plays it in every film from 0:00 and ignores synth music. `M.gate()` still cuts it for the silence. Effects stay synthesised.
 
 ## Speed
 A preview frame takes 4 to 6 s on a laptop CPU, a final frame 15 to 40 s, a second or two on a good graphics card (found automatically). Renders resume.

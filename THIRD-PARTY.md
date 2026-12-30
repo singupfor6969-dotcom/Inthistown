@@ -10,5 +10,5 @@
 | ffmpeg | mp4 | LGPL/GPL |
 | [Alegreya](https://github.com/huertatipografica/Alegreya) | captions | SIL OFL 1.1 (`engine/fonts/OFL.txt`) |
 
-Models are downloaded by the voice step and are not in this repo. All characters, sets, music and sound effects are made by the code here.
+Models are downloaded by the voice step and are not in this repo. All characters, sets and sound effects are made by the code here. `assets/background.mp3` was supplied by the repo owner; its author and licence are not recorded here.
 The five reference videos are not included; `prompts/` only describes them in words.
