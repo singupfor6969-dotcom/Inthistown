@@ -1,0 +1,277 @@
+{
+ "L1": {
+  "who": "tobi",
+  "text": "In this town, never take the last one.",
+  "file": "L1.wav",
+  "dur": 2.403,
+  "words": [
+   [
+    "In",
+    0.055,
+    0.16
+   ],
+   [
+    "this",
+    0.16,
+    0.32
+   ],
+   [
+    "town,",
+    0.32,
+    0.66
+   ],
+   [
+    "never",
+    1.18,
+    1.48
+   ],
+   [
+    "take",
+    1.48,
+    1.7
+   ],
+   [
+    "the",
+    1.7,
+    1.82
+   ],
+   [
+    "last",
+    1.82,
+    2.04
+   ],
+   [
+    "one.",
+    2.04,
+    2.3
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L2": {
+  "who": "baron",
+  "text": "Mine!",
+  "file": "L2.wav",
+  "dur": 0.851,
+  "words": [
+   [
+    "Mine!",
+    0.052,
+    0.6
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L3": {
+  "who": "miso",
+  "text": "Was it good?",
+  "file": "L3.wav",
+  "dur": 0.803,
+  "words": [
+   [
+    "Was",
+    0.053,
+    0.22
+   ],
+   [
+    "it",
+    0.22,
+    0.38
+   ],
+   [
+    "good?",
+    0.38,
+    0.66
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L4": {
+  "who": "tobi",
+  "text": "Say yes.",
+  "file": "L4.wav",
+  "dur": 0.631,
+  "words": [
+   [
+    "Say",
+    0.068,
+    0.24
+   ],
+   [
+    "yes.",
+    0.24,
+    0.46
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L5": {
+  "who": "baron",
+  "text": "It was small!",
+  "file": "L5.wav",
+  "dur": 1.244,
+  "words": [
+   [
+    "It",
+    0.053,
+    0.18
+   ],
+   [
+    "was",
+    0.18,
+    0.34
+   ],
+   [
+    "small!",
+    0.34,
+    0.92
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L6": {
+  "who": "nella",
+  "text": "Oh, no.",
+  "file": "L6.wav",
+  "dur": 0.841,
+  "words": [
+   [
+    "Oh,",
+    0.048,
+    0.2
+   ],
+   [
+    "no.",
+    0.2,
+    0.5
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L7": {
+  "who": "baron",
+  "text": "Ha! Missed me!",
+  "file": "L7.wav",
+  "dur": 1.937,
+  "words": [
+   [
+    "Ha!",
+    0.209,
+    0.44
+   ],
+   [
+    "Missed",
+    1.06,
+    1.6
+   ],
+   [
+    "me!",
+    1.6,
+    1.74
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L8": {
+  "who": "miso",
+  "text": "I haven't started.",
+  "file": "L8.wav",
+  "dur": 1.264,
+  "words": [
+   [
+    "I",
+    0.047,
+    0.22
+   ],
+   [
+    "haven't",
+    0.22,
+    0.76
+   ],
+   [
+    "started.",
+    0.76,
+    1.06
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L9": {
+  "who": "baron",
+  "text": "So where is it?",
+  "file": "L9.wav",
+  "dur": 1.015,
+  "words": [
+   [
+    "So",
+    0.06,
+    0.26
+   ],
+   [
+    "where",
+    0.26,
+    0.5
+   ],
+   [
+    "is",
+    0.5,
+    0.72
+   ],
+   [
+    "it?",
+    0.72,
+    0.88
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L10": {
+  "who": "baron",
+  "text": "Sorry.",
+  "file": "L10.wav",
+  "dur": 0.675,
+  "words": [
+   [
+    "Sorry.",
+    0.063,
+    0.46
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L11": {
+  "who": "tobi",
+  "text": "And that's why...",
+  "file": "L11.wav",
+  "dur": 1.299,
+  "words": [
+   [
+    "And",
+    0.059,
+    0.36
+   ],
+   [
+    "that's",
+    0.36,
+    0.98
+   ],
+   [
+    "why...",
+    0.98,
+    1.18
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ }
+}

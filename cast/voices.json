@@ -55,5 +55,15 @@
       "room": 0.16
     },
     "max_hz": 260
+  },
+  "miso": {
+    "about": "Auntie Miso. A very small, very old stall keeper. Never shouts.",
+    "design": "Very old woman of about ninety, soft, dry, thin quiet voice, slow and calm, a little creaky, deadpan, close to the microphone. Studio quality.",
+    "ref": "Sit down, dear. The soup is not ready yet. It is ready when I say it is ready.",
+    "fx": {
+      "gain": 1.0,
+      "low": 0.0,
+      "room": 0.05
+    }
   }
 }

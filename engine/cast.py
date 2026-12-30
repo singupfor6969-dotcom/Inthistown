@@ -194,6 +194,27 @@ def collector_mesh():
     o += [box('case', (.10, .42, .30), case, None, (.44, -.05, .17), bevel=.025), box('cl', (.11, .06, .05), brass, None, (.445, -.05, .27), bevel=.01)]
     return join(o, 'collector')
 
+# ------------------------------------------------------------------ AUNTIE MISO, a round bun with glasses who never shouts
+def miso():
+    """One shape: a steamed bun with glasses. About 1.3 tall."""
+    s = Toy('miso', hip=.34, chest=.06, neck=.40, shoulder=(.44, .30), upper=.20, fore=.19, leg_x=.16, thigh=.14, shin=.14); C = s.chest
+    skin = mat('m_skin', '#f2c9a4', rough=.5, sss=.1); robe = mat('m_robe', '#7a4a8c', rough=.85, sheen=.4, tex='knit', tex_scale=2.6, tex_depth=.7); apron = mat('m_apron', '#f6ead2', rough=.85, tex='rough', tex_scale=5)
+    hair = mat('m_hair', '#e9e6ee', rough=.5, coat=.2); gold = mat('n_brass', '#e0b050', rough=.25, metal=1); slip = mat('m_slip', '#e8577a', rough=.8, sheen=.4); red = mat('m_pin', '#d8433a', rough=.3, coat=.5)
+    puff('body', (.95, .80, .72), robe, C, (0, 0, .16), sq=.9, sqz=.7, n=40); puff('apron', (.56, .10, .46), apron, C, (0, -.385, .08), sq=.5, sqz=.5)
+    for sd, x in (('R', -1), ('L', 1)):
+        _limb('upper', .20, .22, .22, robe, s.sh[sd]); _limb('fore', .17, .21, .19, robe, s.el[sd]); hand(s.wr[sd], skin, .72, thumb=x)
+        _limb('thigh', .14, .22, .20, robe, s.hp[sd]); _limb('shin', .12, .20, .18, skin, s.kn[sd])
+        g = empty('slipper', s.an[sd], (0, -.07, .0)); puff('sole', (.24, .40, .08), slip, g, (0, 0, -.04), sq=.8, sqz=.5); puff('vamp', (.25, .20, .13), slip, g, (0, -.08, .02), sq=.8, sqz=.8)
+        if sd == 'R': s.slipper = g
+    H = s.head; puff('skull', (.86, .72, .64), skin, H, (0, 0, .30), sq=.8, sqz=.7, n=44)
+    puff('hair', (.90, .76, .40), hair, H, (0, .07, .52), sq=.85, sqz=.8, n=36); puff('bun', (.42, .40, .34), hair, H, (0, .06, .80), sq=1, sqz=.9); tube('pin', [(-.32, .06, .88), (.32, .06, .78)], [.02, .02], red, H); ball('pinknob', .05, red, H, (-.33, .06, .88))
+    for i in range(5): tube('crimp', [((i - 2) * .14, -.20, .66), ((i - 2) * .06, -.02, .72)], [.03, .012], hair, H)
+    fc = empty('facegrp', H, (0, 0, .29)); s.face = Face(fc, .355, skin, gap=.17, eye=(.075, .05, .085), iris='#4a3a2a', brow='#cfcad6', brow_w=.09, brow_t=.028, brow_h=.15, mouth_z=-.17, mouth=.9)
+    for x in (-1, 1):
+        torus('glass', .125, .016, gold, fc, (x * .17, -.425, .0), (math.pi / 2, 0, 0), n=32); puff('blush', (.12, .012, .06), mat('t_blush', '#ef8068', rough=.6, alpha=.42), fc, (x * .28, -.33, -.11), sq=1, n=12)
+    tube('bridge', [(-.05, -.43, .01), (0, -.44, .035), (.05, -.43, .01)], [.012] * 3, gold, fc, m=6)
+    return s
+
 # ------------------------------------------------------------------ GENERAL TOCK, the alarm clock who has never slept
 def general():
     """One shape: an alarm clock with bells for ears. About 3.4 tall at scale 1; use 2.4 to fill the sky."""

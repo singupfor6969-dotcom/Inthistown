@@ -1,0 +1,66 @@
+{
+ "title": "The last dumpling",
+ "lines": [
+  {
+   "id": "L1",
+   "who": "tobi",
+   "text": "In this town, never take the last one."
+  },
+  {
+   "id": "L2",
+   "who": "baron",
+   "text": "Mine!"
+  },
+  {
+   "id": "L3",
+   "who": "miso",
+   "text": "Was it good?"
+  },
+  {
+   "id": "L4",
+   "who": "tobi",
+   "text": "Say yes."
+  },
+  {
+   "id": "L5",
+   "who": "baron",
+   "text": "It was small!"
+  },
+  {
+   "id": "L6",
+   "who": "nella",
+   "text": "Oh, no."
+  },
+  {
+   "id": "L7",
+   "who": "baron",
+   "text": "Ha! Missed me!"
+  },
+  {
+   "id": "L8",
+   "who": "miso",
+   "text": "I haven't started."
+  },
+  {
+   "id": "L9",
+   "who": "baron",
+   "text": "So where is it?"
+  },
+  {
+   "id": "L10",
+   "who": "baron",
+   "text": "Sorry.",
+   "fx": {
+    "gain": 0.6,
+    "drive": 1.0,
+    "room": 0.1
+   }
+  },
+  {
+   "id": "L11",
+   "who": "tobi",
+   "text": "And that's why...",
+   "say": "And... that's why..."
+  }
+ ]
+}
