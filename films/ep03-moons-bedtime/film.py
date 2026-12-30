@@ -16,7 +16,7 @@ F.say('L1', .05, [['*ONE', '*LAST'], ['*WISH!']], 'shout', y=.80, until=F.at(S2)
 F.say('L2', F.at(S3) + .35, [['A', '*nap.']], y=.80, until=F.at(S4))
 F.say('L3', F.at(S5) + .12, [['In', 'this', 'town,'], ['the', '*moon'], ['sleeps', 'too.']], y=.82, until=F.at(S6))
 F.say('L4', F.at(AW) + 1.3, [['Hello?']], 'whisper', y=.82, size=1.2, until=F.at(PI), gain=.8, send=.7)
-F.say('L5', F.at(UP) + .55, [['Who', 'set'], ['*him?!']], 'shout', y=.82, until=F.at(LOOP), gain=1.25)
+F.say('L5', F.at(UP) + .7, [['Who', 'set'], ['*him?!']], 'shout', y=.82, until=F.at(LOOP), gain=1.7)
 F.say('L6', F.at(END) - (F.V['L6']['dur'] + .12), [['Sir,', 'please,'], ['no', 'more'], ['*wishes.']], y=.80, until=F.dur)
 
 # ------------------------------------------------------------------ picture effects
@@ -476,6 +476,6 @@ def mix(M):
     for i in range(5): A(Z.step(i), at(PI) + .25 * i, .35, -.5 + .1 * i)
     A(Z.poof(), at(PI) + 1.6, .5); A(snore(1.0, 70), at(HG) + .55, .8)
     for i in range(18): A(Z.ting(2600 + 400 * (i % 2), .3), at(HG) + 44 / 24 + i * .10, .25 + .025 * i, .25 * (-1) ** i)
-    A(Z.whoosh(.6, True, 200, 3000), at(UP) - .15, .7); A(Z.stomp(.8, 9), at(UP), .8, send=.3); A(Z.debris(1.6, 30), at(UP) + .05, .4)
-    for i in range(12): A(Z.ting(2600 + 400 * (i % 2), .3), at(UP) + i * .09, .3, .3 * (-1) ** i)
+    A(Z.whoosh(.6, True, 200, 3000), at(UP) - .15, .7); A(Z.stomp(.8, 9), at(UP), .8, send=.3); A(Z.debris(1.6, 30), at(UP) + .05, .18)
+    for i in range(12): A(Z.ting(2600 + 400 * (i % 2), .3), at(UP) + i * .09, .14, .3 * (-1) ** i)
     A(Z.stomp(.3, 11), at(LOOP), .45); A(Z.tick(), at(LOOP) + .1, .8)
