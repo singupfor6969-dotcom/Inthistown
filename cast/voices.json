@@ -42,5 +42,18 @@
       "low": -3.0,
       "room": 0.08
     }
+  },
+  "tock": {
+    "about": "General Tock. An alarm clock who has never slept. Fast, sharp, military.",
+    "design": "Middle-aged army general, male, sharp clipped fast military bark, loud drill-sergeant delivery, bright metallic edge, strong projection, British accent. Studio quality.",
+    "ref": "Attention! Stand up straight! Nobody rests while I am on duty. Nobody. Ever.",
+    "fx": {
+      "pitch": -0.5,
+      "gain": 1.1,
+      "low": 2.0,
+      "drive": 1.3,
+      "room": 0.16
+    },
+    "max_hz": 260
   }
 }

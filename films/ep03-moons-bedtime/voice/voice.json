@@ -1,0 +1,167 @@
+{
+ "L1": {
+  "who": "tock",
+  "text": "One last wish!",
+  "file": "L1.wav",
+  "dur": 1.473,
+  "words": [
+   [
+    "One",
+    0.169,
+    0.42
+   ],
+   [
+    "last",
+    0.42,
+    0.82
+   ],
+   [
+    "wish!",
+    0.82,
+    1.24
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L2": {
+  "who": "tobi",
+  "text": "A nap.",
+  "file": "L2.wav",
+  "dur": 0.531,
+  "words": [
+   [
+    "A",
+    0.076,
+    0.16
+   ],
+   [
+    "nap.",
+    0.16,
+    0.46
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L3": {
+  "who": "nella",
+  "text": "In this town, the moon sleeps too.",
+  "file": "L3.wav",
+  "dur": 2.703,
+  "words": [
+   [
+    "In",
+    0.044,
+    0.18
+   ],
+   [
+    "this",
+    0.18,
+    0.44
+   ],
+   [
+    "town,",
+    0.44,
+    0.84
+   ],
+   [
+    "the",
+    1.4,
+    1.44
+   ],
+   [
+    "moon",
+    1.44,
+    1.64
+   ],
+   [
+    "sleeps",
+    1.64,
+    2.04
+   ],
+   [
+    "too.",
+    2.04,
+    2.5
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L4": {
+  "who": "tock",
+  "text": "Hello?",
+  "file": "L4.wav",
+  "dur": 0.656,
+  "words": [
+   [
+    "Hello?",
+    0.054,
+    0.2
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L5": {
+  "who": "nella",
+  "text": "Who set him?!",
+  "file": "L5.wav",
+  "dur": 0.948,
+  "words": [
+   [
+    "Who",
+    0.114,
+    0.2
+   ],
+   [
+    "set",
+    0.2,
+    0.5
+   ],
+   [
+    "him?!",
+    0.5,
+    0.8
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L6": {
+  "who": "collector",
+  "text": "Sir, please, no more wishes.",
+  "file": "L6.wav",
+  "dur": 2.863,
+  "words": [
+   [
+    "Sir,",
+    0.065,
+    0.38
+   ],
+   [
+    "please,",
+    0.92,
+    0.92
+   ],
+   [
+    "no",
+    1.52,
+    1.74
+   ],
+   [
+    "more",
+    1.74,
+    2.1
+   ],
+   [
+    "wishes.",
+    2.1,
+    2.54
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ }
+}

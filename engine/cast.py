@@ -194,6 +194,38 @@ def collector_mesh():
     o += [box('case', (.10, .42, .30), case, None, (.44, -.05, .17), bevel=.025), box('cl', (.11, .06, .05), brass, None, (.445, -.05, .27), bevel=.01)]
     return join(o, 'collector')
 
+# ------------------------------------------------------------------ GENERAL TOCK, the alarm clock who has never slept
+def general():
+    """One shape: an alarm clock with bells for ears. About 3.4 tall at scale 1; use 2.4 to fill the sky."""
+    s = Toy('tock', hip=1.0, chest=.1, neck=1.1, shoulder=(1.02, .78), upper=.46, fore=.42, leg_x=.42, thigh=.42, shin=.42); C = s.chest
+    red = mat('g_red', '#d8433a', rough=.3, metal=.35, coat=.5, tex='rough', tex_scale=1.5, tex_depth=.15); gold = mat('g_gold', '#e8b23c', rough=.24, metal=1); dial = mat('g_dial', '#fff0cf', rough=.55)
+    navy = mat('g_navy', '#27315f', rough=.7, tex='rough', tex_scale=4, tex_depth=.3); ink_ = mat('g_ink', '#1b1424', rough=.45); white = mat('g_glove', '#f7f3ea', rough=.6); boots = mat('g_boot', '#1c1a26', rough=.25, coat=.5)
+    H = s.head; X90 = (math.pi / 2, 0, 0)
+    lathe('case', [(0, -.34), (.86, -.34), (1.0, -.26), (1.04, 0), (1.0, .26), (.86, .34), (0, .34)], red, H, rot=X90, n=56)
+    torus('rim', .90, .085, gold, H, (0, -.35, 0), X90, n=64); lathe('dial', [(0, .375), (.86, .375), (.88, .34)], dial, H, rot=X90, n=56)
+    for i in range(12):
+        a = i / 12 * TAU; box('tick', (.035, .02, .14 if i % 3 == 0 else .08), ink_, H, (.73 * math.sin(a), -.385, .73 * math.cos(a)), (0, a, 0), bevel=.006)
+    fc = empty('facegrp', H, (0, 0, 0))
+    s.face = Face(fc, .385, dial, eye_z=.20, gap=.27, eye=(.165, .09, .17), iris='#2f8fd8', brow='#1b1424', brow_w=.19, brow_t=.05, brow_h=.25, mouth_z=-.40, mouth=2.1, iris_ang=.55)
+    s.stache = []
+    for x in (-1, 1):                                     # two clock hands for a moustache
+        m = empty('stache', fc, (x * .02, -.43, -.17)); s.stache.append(m); tube('hand', [(0, 0, 0), (x * .26, 0, -.02), (x * .50, 0, .09)], [.050, .036, .006], ink_, m, flat=.5, up=(0, 1, 0))
+    ball('pin', .07, gold, fc, (0, -.44, -.16))
+    s.bells = []
+    for x in (-1, 1):
+        g = empty('bell', H, (x * .66, 0, .90), rot=(0, x * .55, 0)); s.bells.append(g)
+        lathe('dome', [(.46, 0), (.47, .06), (.40, .28), (.24, .42), (0, .47)], gold, g, n=40); torus('lip', .46, .035, gold, g); ball('knob', .07, gold, g, (0, 0, .50)); tube('stem', [(0, 0, .05), (0, 0, -.24)], [.06, .06], ink_, g)
+    s.hammer = empty('hammer', H, (0, 0, 1.0)); tube('arm', [(0, 0, 0), (0, 0, .42)], [.04, .035], ink_, s.hammer); ball('head', .13, ink_, s.hammer, (0, 0, .46))
+    puff('waist', (1.05, .60, .34), navy, s.hips, (0, 0, .04), sq=.6, sqz=.6); torus('belt', .50, .06, gold, s.hips, (0, 0, .10), scale=(1.05, .60, 1))
+    for sd, x in (('R', -1), ('L', 1)):
+        puff('epaulette', (.52, .46, .22), gold, s.sh[sd], (x * .02, 0, .08), sq=.8, sqz=.6)
+        for i in range(5): tube('fringe', [(x * .02 + (i - 2) * .09, -.20, .04), (x * .02 + (i - 2) * .095, -.22, -.14)], [.028, .022], gold, s.sh[sd], m=6)
+        _limb('upper', .46, .30, .28, navy, s.sh[sd]); _limb('fore', .42, .28, .30, navy, s.el[sd]); hand(s.wr[sd], white, 1.7, thumb=x)
+        _limb('thigh', .42, .40, .36, navy, s.hp[sd]); _limb('shin', .40, .36, .34, navy, s.kn[sd]); boot(s.an[sd], boots, gold, 1.5).location = (0, 0, .22)
+    for i, c in enumerate(['#e8b23c', '#4fb3a9', '#e8577a']): ball('medal', .07, mat('g_med%d' % i, c, rough=.3, metal=.7), s.hips, (-.30 + .16 * i, -.36, -.06), n=12)
+    s.extra += [*s.bells, s.hammer, *s.stache]
+    return s
+
 # ------------------------------------------------------------------ TOWNSFOLK
 def neighbour(seed=1):
     """A random villager: same skeleton, their own shape, colours and hat."""
