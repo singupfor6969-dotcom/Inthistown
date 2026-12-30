@@ -1,0 +1,12 @@
+{
+  "title": "Never wake the cat",
+  "lines": [
+    {"id": "L1", "who": "tobi",  "text": "In this town, you never wake the cat."},
+    {"id": "L2", "who": "baron", "text": "You! Pay your taxes!"},
+    {"id": "L3", "who": "tobi",  "text": "Shh. She's sleeping."},
+    {"id": "L4", "who": "baron", "text": "I don't care!"},
+    {"id": "L5", "who": "nella", "text": "Oh, no."},
+    {"id": "L6", "who": "baron", "text": "Sorry!"},
+    {"id": "L7", "who": "tobi",  "text": "And that's why...", "say": "And... that's why..."}
+  ]
+}

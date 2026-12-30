@@ -1,0 +1,7 @@
+qwen-tts==0.1.1
+faster-whisper>=1.2
+kokoro-onnx>=0.5
+av<18
+soundfile
+librosa
+scipy

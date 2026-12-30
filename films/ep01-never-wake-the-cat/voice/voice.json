@@ -1,0 +1,192 @@
+{
+ "L1": {
+  "who": "tobi",
+  "text": "In this town, you never wake the cat.",
+  "file": "L1.wav",
+  "dur": 2.316,
+  "words": [
+   [
+    "In",
+    0.06,
+    0.14
+   ],
+   [
+    "this",
+    0.14,
+    0.28
+   ],
+   [
+    "town,",
+    0.28,
+    0.6
+   ],
+   [
+    "you",
+    1.26,
+    1.4
+   ],
+   [
+    "never",
+    1.4,
+    1.64
+   ],
+   [
+    "wake",
+    1.64,
+    1.84
+   ],
+   [
+    "the",
+    1.84,
+    2.02
+   ],
+   [
+    "cat.",
+    2.02,
+    2.24
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L2": {
+  "who": "baron",
+  "text": "You! Pay your taxes!",
+  "file": "L2.wav",
+  "dur": 1.641,
+  "words": [
+   [
+    "You!",
+    0.055,
+    0.32
+   ],
+   [
+    "Pay",
+    0.32,
+    0.58
+   ],
+   [
+    "your",
+    0.58,
+    0.8
+   ],
+   [
+    "taxes!",
+    0.8,
+    1.26
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L3": {
+  "who": "tobi",
+  "text": "Shh. She's sleeping.",
+  "file": "L3.wav",
+  "dur": 1.693,
+  "words": [
+   [
+    "Shh.",
+    0.077,
+    1.0
+   ],
+   [
+    "She's",
+    1.0,
+    1.26
+   ],
+   [
+    "sleeping.",
+    1.26,
+    1.48
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L4": {
+  "who": "baron",
+  "text": "I don't care!",
+  "file": "L4.wav",
+  "dur": 1.182,
+  "words": [
+   [
+    "I",
+    0.071,
+    0.22
+   ],
+   [
+    "don't",
+    0.22,
+    0.56
+   ],
+   [
+    "care!",
+    0.56,
+    0.84
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L5": {
+  "who": "nella",
+  "text": "Oh, no.",
+  "file": "L5.wav",
+  "dur": 0.884,
+  "words": [
+   [
+    "Oh,",
+    0.041,
+    0.26
+   ],
+   [
+    "no.",
+    0.26,
+    0.62
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L6": {
+  "who": "baron",
+  "text": "Sorry!",
+  "file": "L6.wav",
+  "dur": 0.755,
+  "words": [
+   [
+    "Sorry!",
+    0.055,
+    0.54
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ },
+ "L7": {
+  "who": "tobi",
+  "text": "And that's why...",
+  "file": "L7.wav",
+  "dur": 1.084,
+  "words": [
+   [
+    "And",
+    0.33,
+    0.4
+   ],
+   [
+    "that's",
+    0.4,
+    0.7
+   ],
+   [
+    "why...",
+    0.7,
+    1.28
+   ]
+  ],
+  "heard": 1.0,
+  "engine": "qwen"
+ }
+}

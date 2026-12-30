@@ -1,0 +1,46 @@
+{
+  "tobi": {
+    "about": "The hero. Calm, half asleep, never raises his voice.",
+    "design": "Young man of about twenty. Calm, low, warm voice, close to the microphone. Sleepy deadpan delivery, unhurried, dry humour, slightly smiling. Natural American accent. Studio quality.",
+    "ref": "It's fine. I was going to bed anyway. In this town, people worry too much.",
+    "fx": {
+      "gain": 1.0,
+      "low": 2.0,
+      "room": 0.05
+    }
+  },
+  "baron": {
+    "about": "Baron Brask. Enormous, pompous, always shouting.",
+    "design": "Very deep, dark, heavy bass voice of a huge old man, like a movie giant. Slow, thick, gravelly chest voice, low pitch. Commanding and pompous, loud and angry but always low, never high or shrill. Slight British accent. Studio quality.",
+    "ref": "Silence! I am the Baron. Everything in this town belongs to me. Everything.",
+    "fx": {
+      "pitch": -1.5,
+      "gain": 1.1,
+      "low": 4.0,
+      "drive": 1.6,
+      "room": 0.22
+    },
+    "max_hz": 170
+  },
+  "nella": {
+    "about": "The best friend. Smart, quick, always the first to panic.",
+    "design": "Young woman of about twenty, bright, quick, expressive voice, nervous and worried, slightly breathless, comic timing. Natural American accent. Studio quality.",
+    "ref": "Okay, okay, nobody move. This is bad. This is really, really bad.",
+    "fx": {
+      "gain": 1.0,
+      "low": 0.0,
+      "room": 0.05
+    }
+  },
+  "collector": {
+    "about": "The little tax men. Polite, nasal, terrified.",
+    "design": "Small nervous office clerk, male, thin nasal high voice, very polite, stammering a little, frightened. Slight British accent. Studio quality.",
+    "ref": "Um, excuse me, sir? Sorry, sir. I really think we ought to leave, sir.",
+    "fx": {
+      "pitch": 2.0,
+      "gain": 1.0,
+      "low": -3.0,
+      "room": 0.08
+    }
+  }
+}

@@ -1,0 +1,45 @@
+# Renders a film on GitHub's machines: 16 of them share the frames, one joins them.
+# Free for public repos. Start it from the Actions tab, or: gh workflow run render.yml -f film=ep01-never-wake-the-cat
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      film: { description: "Folder name in films/", required: true, default: ep01-never-wake-the-cat }
+      quality: { description: "final (720p in, 1080p out) or draft", required: true, default: final, type: choice, options: [final, draft, max] }
+permissions: { contents: write }
+env:
+  FILM: ${{ inputs.film }}
+  QUALITY: ${{ inputs.quality }}
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements.txt }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libgomp1 >/dev/null
+      - run: pip install -q -r requirements.txt
+      - run: python town.py render "$FILM" --quality "$QUALITY" --frames-only --part ${{ matrix.part }}/16
+      - uses: actions/upload-artifact@v4
+        with: { name: "frames-${{ matrix.part }}", path: "films/${{ inputs.film }}/build/${{ inputs.quality }}/*.jpg", retention-days: 2, compression-level: 0 }
+  join:
+    needs: frames
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements.txt }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1 >/dev/null
+      - run: pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", merge-multiple: true, path: "films/${{ inputs.film }}/build/${{ inputs.quality }}" }
+      - run: python town.py render "$FILM" --quality "$QUALITY"
+      - uses: actions/upload-artifact@v4
+        with: { name: video, path: "films/${{ inputs.film }}/*.mp4" }
+      - name: Publish the video to the "renders" release (a public link Instagram can fetch)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view renders >/dev/null 2>&1 || gh release create renders --title "Renders" --notes "Finished videos. Each render replaces the file of the same film."
+          gh release upload renders films/"$FILM"/*.mp4 --clobber

@@ -1,0 +1,9 @@
+.venv/
+.venv-voice/
+.models/
+__pycache__/
+films/*/build/
+*.part.mp4
+*.tmp.wav
+.DS_Store
+.env
