@@ -25,7 +25,7 @@ def ink(a, invert=True, tint=(.05, .06, .16), line=(1, .96, .86), keep=.0, thick
     """An impact frame: the picture turned into a white-on-black drawing (or black on white) for 1 to 4 frames."""
     g = cv2.cvtColor((np.clip(a, 0, 1) * 255).astype(np.uint8), cv2.COLOR_RGB2GRAY); g = cv2.bilateralFilter(g, 7, 40, 7); e = cv2.Canny(g, 40, 110); th = max(1, round(thick * a.shape[1] / 480)); e = cv2.dilate(e, np.ones((th, th), np.uint8)); e = cv2.GaussianBlur(e.astype(np.float32) / 255, (0, 0), .7)[..., None]; e = np.clip(e * 1.5, 0, 1)
     post = (np.floor(g / 255 * 3) / 3)[..., None] * .22; T, L = np.array(tint, np.float32), np.array(line, np.float32)
-    o = (T + post * L * .5) * (1 - e) + L * e if invert else (np.array([.98, .95, .90]) - (.30 - post)) * (1 - e) + T * .6 * e
+    o = (T + post * L * .5) * (1 - e) + L * e if invert else (np.array([1., .97, .91]) - (.22 - post) * .45) * (1 - e) + T * .6 * e
     return (o * (1 - keep) + a * keep).astype(np.float32)
 def speedlines(a, k, seed=0, c=(.5, .45), color=(1, 1, 1), n=70, inner=.34):
     h, w = a.shape[:2]; m = Image.new('L', (w, h), 0); d = ImageDraw.Draw(m); r = np.random.default_rng(seed); R = math.hypot(w, h)

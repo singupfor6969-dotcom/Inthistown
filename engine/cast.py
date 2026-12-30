@@ -36,8 +36,8 @@ def tobi(cat_=True):
     # hoodie
     puff('torso', (.88, .56, .78), knit, C, (0, 0, .33), sq=.55, sqz=.42, taper=1.06, n=40)
     puff('hem', (.90, .59, .14), rib, C, (0, 0, -.045), sq=.55, sqz=.6)
-    puff('pocket', (.58, .42, .43), knit, C, (0, -.235, .125), sq=.55, sqz=.42, taper=1.16)
-    puff('pockettop', (.47, .36, .05), rib, C, (0, -.238, .335), sq=.55, sqz=.6)
+    puff('pocket', (.60, .54, .46), knit, C, (0, -.235, .12), sq=.55, sqz=.42, taper=1.16)
+    puff('pockettop', (.48, .45, .05), rib, C, (0, -.238, .345), sq=.55, sqz=.6)
     puff('patch', (.17, .05, .16), patch, C, (.24, -.268, .50), rot=(0, .12, 0), sq=.3, sqz=.3, n=14)
     tube('hood', [(-.13, -.25, .60), (-.30, -.12, .68), (-.27, .17, .75), (0, .31, .76), (.27, .17, .75), (.30, -.12, .68), (.13, -.25, .60)], [.055, .095, .125, .145, .125, .095, .055], knit, C, m=16)
     for x in (-.085, .085):
@@ -79,7 +79,7 @@ def tobi(cat_=True):
 class Cat: pass
 def biscuit(parent=None):
     c = Cat(); c.root = empty('biscuit', parent); R = c.root
-    fur = mat('c_fur', '#fff1dc', rough=.75, sheen=.6, tex='rough', tex_scale=4, tex_depth=.5); org = mat('c_org', '#f08a3c', rough=.75, sheen=.5, tex='rough', tex_scale=4, tex_depth=.5)
+    fur = mat('c_fur', '#fff1dc', rough=.8, sheen=.7, tex='rough', tex_scale=6, tex_depth=.22); org = mat('c_org', '#f08a3c', rough=.8, sheen=.6, tex='rough', tex_scale=6, tex_depth=.22)
     pink = mat('c_pink', '#f49aa0', rough=.5); dark = mat('c_dark', '#3a2430', rough=.6)
     c.body = empty('loaf', R, (0, .10, .125)); puff('body', (.50, .60, .31), fur, c.body, sq=.75, sqz=.62, n=32); puff('saddle', (.44, .36, .29), org, c.body, (.02, .10, .025), sq=.85, sqz=.8, n=24)
     c.head = empty('chead', R, (0, -.215, .185)); H = c.head

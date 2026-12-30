@@ -95,7 +95,7 @@ def frames(F, quality='final', want=None, shots=None, force=False, log=True, par
 
 def _raw(F, d, f):
     import cv2
-    a = cv2.imread(f'{d}/{f:05d}.jpg')
+    p = f'{d}/{f:05d}.jpg'; a = cv2.imread(p) if os.path.exists(p) else None
     return None if a is None else cv2.cvtColor(a, cv2.COLOR_BGR2RGB).astype(np.float32) / 255
 def finished(F, d, f):
     import cv2

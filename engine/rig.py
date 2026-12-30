@@ -125,7 +125,7 @@ class Toy:
         x = 1 if sd == 'L' else -1
         s.hp[sd].rotation_euler = (-fwd, -x * out, 0); s.kn[sd].rotation_euler = (bend, 0, 0); s.an[sd].rotation_euler = (fwd - bend if foot is None else foot, 0, 0)
     def pockets(s): 
-        for sd in 'RL': s.arm(sd, fwd=.16, out=.34, twist=.98, bend=1.12)
+        for sd in 'RL': s.arm(sd, fwd=.16, out=.34, twist=.98, bend=1.34)
     def stand(s, t=0, breathe=1.0, seed=0):
         for sd in 'RL': s.leg(sd, out=.06)
         b = math.sin(t * 2.1 + seed) * breathe
