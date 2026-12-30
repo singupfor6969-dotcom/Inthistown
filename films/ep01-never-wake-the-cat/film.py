@@ -13,7 +13,7 @@ F.say('L3', F.at(S3) + .02, [['Shh.'], ["She's", 'sleeping.']], 'whisper', y=.80
 F.say('L4', F.at(S4) + .08, [['I', "don't"], ['*care!*']], 'shout', y=.82, until=F.at(S5), gain=1.35)
 F.say('L5', F.at(S6) + .10, [['Oh,', 'no.']], 'whisper', y=.84, size=1.2, until=F.at(S7))
 F.say('L6', F.at(CRASH) + .42, [['Sorry!']], 'whisper', y=.80, size=1.1, gain=.62, send=.9, until=F.at(S10))
-F.say('L7', F.at(END) - .92, [['And', "that's", 'why...']], y=.80, until=F.dur)
+F.say('L7', F.at(END) - 1.13, [['And', "that's", 'why...']], y=.80, until=F.dur)
 MEW = F.at(S7) + 3 / 24
 from engine.post import Caption
 F.caps.append(Caption(['mew.'], [MEW], MEW, F.at(S8), [['mew.']], 'whisper', .82, .95))
